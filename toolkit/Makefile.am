@@ -21,5 +21,7 @@ nodist_EXTRA_mathtool_SOURCES = dummy.cpp
 mathtool_LINK = $(CXXLINK)
 
 toolkit: $(TOOLKIT)
+mathinit.$(OBJEXT): globdata.$(OBJEXT) # fortran mod needed first
+mathtool.$(OBJEXT) pslqsub.$(OBJEXT) quadsub.$(OBJEXT) rootsub.$(OBJEXT) zetapz.$(OBJEXT): globdata.$(OBJEXT) # fortran mod needed first
 
 endif
